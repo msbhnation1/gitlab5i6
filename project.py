@@ -48,7 +48,6 @@ def save_xml(data, file_path):
     except Exception as e:
         print(f"Błąd podczas zapisu XML: {e}")
 
-
 def main():
     parser = argparse.ArgumentParser(description="Program do konwersji danych")
     parser.add_argument("pathFile1", help="Plik wejściowy")
@@ -56,5 +55,27 @@ def main():
     args = parser.parse_args()
     
     print(f"Przetwarzam: {args.pathFile1} -> {args.pathFile2}")
+    
+    data = None
+    if args.pathFile1.endswith('.json'):
+        data = load_json(args.pathFile1)
+    elif args.pathFile1.endswith('.yml') or args.pathFile1.endswith('.yaml'):
+        data = load_yaml(args.pathFile1)
+    elif args.pathFile1.endswith('.xml'):
+        data = load_xml(args.pathFile1)
+    else:
+        print("Błąd: Nieobsługiwany format wejściowy.")
+        return
+
+    if data is not None:
+        if args.pathFile2.endswith('.json'):
+            save_json(data, args.pathFile2)
+        elif args.pathFile2.endswith('.yml') or args.pathFile2.endswith('.yaml'):
+            save_yaml(data, args.pathFile2)
+        elif args.pathFile2.endswith('.xml'):
+            save_xml(data, args.pathFile2)
+        else:
+            print("Błąd: Nieobsługiwany format wyjściowy.")
+
 if __name__ == "__main__":
     main()
